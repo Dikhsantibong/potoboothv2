@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 
 #[Signature('app:cleanup-old-transactions')]
-#[Description('Cleanup transaction photos and final images older than 1 month')]
+#[Description('Cleanup transaction photos and final images older than 2 weeks')]
 class CleanupOldTransactions extends Command
 {
     /**
@@ -18,7 +18,7 @@ class CleanupOldTransactions extends Command
      */
     public function handle()
     {
-        $cutoffDate = Carbon::now()->subMonth();
+        $cutoffDate = Carbon::now()->subWeeks(2);
 
         $this->info("Cleaning up transactions created before {$cutoffDate->toDateTimeString()}...");
 
