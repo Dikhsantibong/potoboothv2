@@ -39,7 +39,10 @@ class FinalImageController extends Controller
             'gif' => 'nullable|mimes:gif,mp4,mov,avi,webm|max:51200', // Allow MP4 for slideshows
             'photos' => 'nullable|array',
             'photos.*.frame_id' => 'required_with:photos|exists:template_frames,id',
-            'photos.*.image' => 'required_with:photos|image|max:10240',
+            // Foto per frame adalah FILE ASLI kamera DSLR (24 MP bisa > 10 MB) dan
+            // disimpan apa adanya tanpa kompresi. Batas lama 10 MB membuat seluruh
+            // upload ditolak (422) sehingga mesin terpaksa mengirim versi kecil.
+            'photos.*.image' => 'required_with:photos|image|max:51200', // Max 50MB
         ]);
 
         if ($validator->fails()) {
